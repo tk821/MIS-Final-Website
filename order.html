@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order — NexaCore Systems</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">Nexa<span>Core</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="order.html" class="active">Order</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero" style="padding-bottom: 2rem;">
+  <div class="section-label">Get Started</div>
+  <h1 class="section-title" style="font-size: clamp(2rem, 3.5vw, 3rem); max-width: 600px;">
+    Place your order.<br><em style="color: var(--accent); font-style: normal;">We'll handle the rest.</em>
+  </h1>
+  <p class="section-sub" style="margin-top: 0.75rem;">
+    Complete the form below and a NexaCore implementation specialist will contact you within one business day to finalize your setup.
+  </p>
+</section>
+
+<section class="section" style="padding-top: 1.5rem;">
+
+  <!-- Success message (hidden until submit) -->
+  <div class="success-msg" id="successMsg">
+    <div class="success-icon">✓</div>
+    <h2>Order Received!</h2>
+    <p>Thank you for choosing NexaCore Systems. A member of our team will reach out within one business day to get you set up.</p>
+    <br>
+    <a href="products.html" class="btn btn-outline" style="margin-top:1rem;">Browse More Products</a>
+  </div>
+
+  <!-- Order form -->
+  <div id="orderForm">
+    <div class="order-layout">
+
+      <!-- LEFT: Form -->
+      <div class="form-card">
+
+        <!-- Company Info -->
+        <div class="form-section">
+          <div class="form-section-title">Company Information</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="company">Company Name *</label>
+              <input type="text" id="company" placeholder="Acme Corp" required />
+            </div>
+            <div class="form-group">
+              <label for="industry">Industry *</label>
+              <select id="industry" required>
+                <option value="">Select industry…</option>
+                <option>Financial Services</option>
+                <option>Healthcare</option>
+                <option>Retail &amp; eCommerce</option>
+                <option>Manufacturing</option>
+                <option>Technology</option>
+                <option>Government</option>
+                <option>Education</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="company-size">Company Size *</label>
+              <select id="company-size" required>
+                <option value="">Select size…</option>
+                <option>1–50 employees</option>
+                <option>51–200 employees</option>
+                <option>201–1,000 employees</option>
+                <option>1,001–5,000 employees</option>
+                <option>5,000+ employees</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="website">Company Website</label>
+              <input type="url" id="website" placeholder="https://company.com" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="form-section">
+          <div class="form-section-title">Primary Contact</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="first-name">First Name *</label>
+              <input type="text" id="first-name" placeholder="Jane" required />
+            </div>
+            <div class="form-group">
+              <label for="last-name">Last Name *</label>
+              <input type="text" id="last-name" placeholder="Smith" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Work Email *</label>
+              <input type="email" id="email" placeholder="jane@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" placeholder="+1 (555) 000-0000" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="job-title">Job Title *</label>
+            <input type="text" id="job-title" placeholder="VP of Engineering" required />
+          </div>
+        </div>
+
+        <!-- Product Selection -->
+        <div class="form-section">
+          <div class="form-section-title">Product Selection</div>
+
+          <div class="form-group">
+            <label for="primary-product">Primary Product *</label>
+            <select id="primary-product" required onchange="updateSummary()">
+              <option value="">Select a product…</option>
+              <option value="intelligence-suite" data-price="2499">Intelligence Suite — $2,499/mo</option>
+              <option value="autoflow" data-price="1299">AutoFlow — $1,299/mo</option>
+              <option value="cloudguard" data-price="899">CloudGuard — $899/mo</option>
+              <option value="databridge" data-price="599">DataBridge — $599/mo</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="add-ons">Add-On Products (hold Ctrl/Cmd to select multiple)</label>
+            <select id="add-ons" multiple style="height:120px;" onchange="updateSummary()">
+              <option value="intelligence-suite" data-price="2499">Intelligence Suite — $2,499/mo</option>
+              <option value="autoflow" data-price="1299">AutoFlow — $1,299/mo</option>
+              <option value="cloudguard" data-price="899">CloudGuard — $899/mo</option>
+              <option value="databridge" data-price="599">DataBridge — $599/mo</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="billing">Billing Cycle *</label>
+            <select id="billing" required onchange="updateSummary()">
+              <option value="monthly">Monthly</option>
+              <option value="annual">Annual (Save 20%)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="start-date">Requested Start Date</label>
+            <input type="date" id="start-date" />
+          </div>
+        </div>
+
+        <!-- Payment Info -->
+        <div class="form-section">
+          <div class="form-section-title">Billing Information</div>
+          <div class="form-group">
+            <label for="card-name">Name on Card *</label>
+            <input type="text" id="card-name" placeholder="Jane Smith" required />
+          </div>
+          <div class="form-group">
+            <label for="card-number">Card Number *</label>
+            <input type="text" id="card-number" placeholder="•••• •••• •••• ••••" maxlength="19"
+              oninput="formatCard(this)" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="card-exp">Expiration Date *</label>
+              <input type="text" id="card-exp" placeholder="MM / YY" maxlength="7"
+                oninput="formatExp(this)" required />
+            </div>
+            <div class="form-group">
+              <label for="card-cvv">CVV *</label>
+              <input type="text" id="card-cvv" placeholder="•••" maxlength="4" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="billing-address">Billing Address *</label>
+            <input type="text" id="billing-address" placeholder="123 Main St, Suite 400" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="billing-city">City *</label>
+              <input type="text" id="billing-city" placeholder="Seattle" required />
+            </div>
+            <div class="form-group">
+              <label for="billing-zip">ZIP Code *</label>
+              <input type="text" id="billing-zip" placeholder="98101" required />
+            </div>
+          </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="form-section">
+          <div class="form-section-title">Additional Notes</div>
+          <div class="form-group">
+            <label for="notes">Special requirements or questions</label>
+            <textarea id="notes" placeholder="Tell us about your use case, technical requirements, or any questions you have…"></textarea>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" style="width:100%; padding:1rem 2rem; font-size:1rem;" onclick="submitOrder()">
+          Place Order
+        </button>
+        <p class="form-note">
+          🔒 This is a simulated order form for demonstration purposes. No actual payment will be processed.
+          By placing an order you agree to NexaCore's Terms of Service and Privacy Policy.
+        </p>
+
+      </div>
+
+      <!-- RIGHT: Order Summary -->
+      <div class="order-summary">
+        <div class="summary-title">Order Summary</div>
+
+        <div id="summaryItems">
+          <div class="summary-item" style="color:var(--muted); font-style:italic; justify-content:center; border:none;">
+            Select a product to see your summary
+          </div>
+        </div>
+
+        <div id="summaryTotal" style="display:none;">
+          <div class="summary-total">
+            <span class="summary-total-label">Total Due</span>
+            <span class="summary-total-price" id="totalPrice">$0</span>
+          </div>
+          <p style="font-size:0.78rem; color:var(--muted); margin-top:0.75rem;">
+            Billed <span id="billingLabel">monthly</span>. Cancel anytime.
+            30-day money-back guarantee on all plans.
+          </p>
+        </div>
+
+        <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border);">
+          <div style="font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; color:var(--accent); font-weight:600; margin-bottom:1rem;">What happens next</div>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.75rem;">
+            <li style="display:flex; gap:0.75rem; font-size:0.85rem; color:var(--muted);">
+              <span style="color:var(--accent); font-weight:700; flex-shrink:0;">01</span>
+              Your order is reviewed by our team within 1 business day.
+            </li>
+            <li style="display:flex; gap:0.75rem; font-size:0.85rem; color:var(--muted);">
+              <span style="color:var(--accent); font-weight:700; flex-shrink:0;">02</span>
+              An implementation specialist reaches out to schedule kickoff.
+            </li>
+            <li style="display:flex; gap:0.75rem; font-size:0.85rem; color:var(--muted);">
+              <span style="color:var(--accent); font-weight:700; flex-shrink:0;">03</span>
+              Onboarding &amp; environment provisioning begins (avg. 3 days).
+            </li>
+            <li style="display:flex; gap:0.75rem; font-size:0.85rem; color:var(--muted);">
+              <span style="color:var(--accent); font-weight:700; flex-shrink:0;">04</span>
+              You're live and running — fully supported from day one.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- end orderForm -->
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo" style="font-size:1.25rem;">Nexa<span>Core</span></a>
+      <p>Enterprise AI and cloud solutions powering the world's most ambitious companies since 2011.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="products.html">Intelligence Suite</a></li>
+        <li><a href="products.html">AutoFlow</a></li>
+        <li><a href="products.html">CloudGuard</a></li>
+        <li><a href="products.html">DataBridge</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="about.html">Leadership</a></li>
+        <li><a href="about.html">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="order.html">Get Started</a></li>
+        <li><a href="mailto:info@nexacoresystems.com">info@nexacoresystems.com</a></li>
+        <li><a href="#">+1 (888) 639-2267</a></li>
+        <li><a href="#">Seattle, WA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 NexaCore Systems, Inc. All rights reserved.</span>
+    <span>Privacy Policy &nbsp;|&nbsp; Terms of Service</span>
+  </div>
+</footer>
+
+<script>
+  const PRODUCTS = {
+    'intelligence-suite': { name: 'Intelligence Suite', price: 2499 },
+    'autoflow':           { name: 'AutoFlow',           price: 1299 },
+    'cloudguard':         { name: 'CloudGuard',         price: 899  },
+    'databridge':         { name: 'DataBridge',         price: 599  },
+  };
+
+  // Pre-select from URL param
+  window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const pre = params.get('product');
+    if (pre) {
+      const sel = document.getElementById('primary-product');
+      if (sel) { sel.value = pre; updateSummary(); }
+    }
+
+    // Set default min date for start date input
+    const dateInput = document.getElementById('start-date');
+    if (dateInput) {
+      const today = new Date();
+      today.setDate(today.getDate() + 1);
+      dateInput.min = today.toISOString().split('T')[0];
+    }
+  });
+
+  function updateSummary() {
+    const primarySel = document.getElementById('primary-product');
+    const addOnSel   = document.getElementById('add-ons');
+    const billingSel = document.getElementById('billing');
+    const isAnnual   = billingSel.value === 'annual';
+
+    const items = [];
+    const primaryKey = primarySel.value;
+
+    if (primaryKey && PRODUCTS[primaryKey]) {
+      items.push({ ...PRODUCTS[primaryKey], note: 'Primary plan' });
+      // Disable same from addons
+      Array.from(addOnSel.options).forEach(o => {
+        o.disabled = o.value === primaryKey;
+        if (o.value === primaryKey) o.selected = false;
+      });
+    }
+
+    Array.from(addOnSel.selectedOptions).forEach(o => {
+      if (PRODUCTS[o.value]) items.push({ ...PRODUCTS[o.value], note: 'Add-on' });
+    });
+
+    const container = document.getElementById('summaryItems');
+    const totalEl   = document.getElementById('summaryTotal');
+    const totalPriceEl = document.getElementById('totalPrice');
+    const billingLabel = document.getElementById('billingLabel');
+
+    if (items.length === 0) {
+      container.innerHTML = '<div class="summary-item" style="color:var(--muted);font-style:italic;justify-content:center;border:none;">Select a product to see your summary</div>';
+      totalEl.style.display = 'none';
+      return;
+    }
+
+    let total = 0;
+    container.innerHTML = items.map(item => {
+      const price = isAnnual ? Math.round(item.price * 0.8) : item.price;
+      total += price;
+      return `
+        <div class="summary-item">
+          <div>
+            <div class="summary-item-name">${item.name}</div>
+            <div class="summary-item-desc">${item.note}${isAnnual ? ' · Annual (20% off)' : ''}</div>
+          </div>
+          <div class="summary-item-price">$${price.toLocaleString()}/mo</div>
+        </div>`;
+    }).join('');
+
+    totalEl.style.display = 'block';
+    totalPriceEl.textContent = `$${total.toLocaleString()}/mo`;
+    billingLabel.textContent = isAnnual ? 'annually' : 'monthly';
+  }
+
+  function formatCard(el) {
+    let v = el.value.replace(/\D/g, '').slice(0, 16);
+    el.value = v.replace(/(.{4})/g, '$1 ').trim();
+  }
+
+  function formatExp(el) {
+    let v = el.value.replace(/\D/g, '').slice(0, 4);
+    if (v.length >= 3) v = v.slice(0, 2) + ' / ' + v.slice(2);
+    el.value = v;
+  }
+
+  function submitOrder() {
+    // Basic validation
+    const required = ['company', 'industry', 'company-size', 'first-name', 'last-name', 'email', 'job-title', 'primary-product', 'card-name', 'card-number', 'card-exp', 'card-cvv', 'billing-address', 'billing-city', 'billing-zip'];
+    let valid = true;
+
+    required.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el || !el.value.trim()) {
+        el.style.borderColor = '#ff6b6b';
+        valid = false;
+      } else {
+        el.style.borderColor = '';
+      }
+    });
+
+    if (!valid) {
+      alert('Please fill in all required fields before placing your order.');
+      return;
+    }
+
+    // Show success
+    document.getElementById('orderForm').style.display = 'none';
+    const msg = document.getElementById('successMsg');
+    msg.classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
